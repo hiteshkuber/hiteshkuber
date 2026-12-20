@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hitesh Kuber — Software Engineer · Pune, India</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%230F172A%22/%3E%3Cpath%20fill%3D%22%23A3E635%22%20d%3D%22M1%204h2v3h2V4h2v8H5V9H3v3H1zM9%204h2v3h1V6h1V4h2v3h-1v1h-1v1h1v1h1v2h-2v-2h-1V9h-1v3H9z%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -356,6 +357,14 @@
       .hero-card { padding: 24px 18px; }
       .nav-links { gap: 12px; }
     }
+    #contact { scroll-margin-top: 72px }
+    #inquiry { display:grid; gap:18px; text-align:left; margin:0 auto 32px; padding:clamp(16px,4vw,32px); background:var(--cream); color:var(--navy); border:var(--border); box-shadow:5px 5px var(--lime) }
+    #inquiry label { display:grid; gap:7px; font-weight:800; min-width:0 }
+    #inquiry :is(input,select,textarea) { width:100%; min-width:0; padding:12px; line-height:1.5; font-family:inherit; font-size:16px; font-weight:400; background:white; color:var(--navy); border:2px solid var(--navy); border-radius:6px }
+    #inquiry :focus-visible { outline:3px solid #2563eb; outline-offset:2px }
+    #inquiry textarea { resize:vertical }
+    #inquiry small { text-align:center }
+    #inquiry button { cursor:pointer; justify-content:center; font-family:inherit }
   </style>
 </head>
 <body id="top">
@@ -370,7 +379,7 @@
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link" href="#about">About</a>
-        <a class="btn btn-lime nav-cta" href="https://www.linkedin.com/in/hiteshkuber/" target="_blank" rel="noopener noreferrer">Say hello</a>
+        <a class="btn btn-lime nav-cta" href="#contact">Say hello</a>
       </nav>
     </div>
   </header>
@@ -537,12 +546,46 @@
     </div>
   </section>
 
-  <section class="section section-contact">
+  <section id="contact" class="section section-contact">
     <div class="container contact-inner">
       <h2>Building something ambitious?</h2>
       <p class="contact-copy">
         Let’s connect if you’re building a thoughtful product or looking for an engineer who can contribute across backend, web, and mobile.
       </p>
+      <form id="inquiry" method="get" action="https://docs.google.com/forms/d/e/1FAIpQLSdI2KT99sgYz--nUseJebU8pkUuV32I2xb6u7N05jQoXhxW4Q/viewform" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="usp" value="pp_url">
+        <label>Name<input name="entry.2116052852" autocomplete="name" required pattern=".*\S.*"></label>
+        <label>Job location
+          <select name="entry.288713975" required>
+            <option value="">Select a location</option>
+            <option>Remote</option><option>Pune</option><option>Bengaluru</option>
+            <option value="__other_option__">Other</option>
+          </select>
+        </label>
+        <div id="custom-place" hidden>
+          <label>Other location<input name="entry.288713975.other_option_response" disabled required pattern=".*\S.*"></label>
+        </div>
+        <label>Message<textarea name="entry.1060472253" rows="5" required placeholder="Tell me about the opportunity"></textarea></label>
+        <button type="submit" class="btn btn-lime">Continue to Google Forms ↗</button>
+        <small>Sign in to Google if prompted, confirm your email, then click Submit in the new tab. Your answers appear in the prefilled link and may be saved in browser history. Please leave out sensitive details.</small>
+      </form>
+      <script>
+        const inquiry = document.getElementById('inquiry');
+        const place = inquiry.querySelector('select');
+        const customPlace = document.getElementById('custom-place');
+        function updatePlace() {
+          const other = place.value === '__other_option__';
+          customPlace.hidden = !other;
+          customPlace.querySelector('input').disabled = !other;
+        }
+        place.addEventListener('change', updatePlace);
+        window.addEventListener('pageshow', updatePlace);
+        updatePlace();
+        const messageBox = inquiry.querySelector('textarea');
+        messageBox.addEventListener('input', () => {
+          messageBox.setCustomValidity(messageBox.value.trim() ? '' : 'Please enter a message.');
+        });
+      </script>
       <a class="btn btn-lime" href="https://www.linkedin.com/in/hiteshkuber/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
     </div>
   </section>
