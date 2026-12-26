@@ -1,0 +1,28 @@
+.project-card{color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s;min-width:0}
+.project-card:hover,.project-card:focus-visible,.next:hover{transform:translate(-3px,-4px);box-shadow:9px 10px #0f172a}
+.project-card:focus-visible,.detail :focus-visible{outline:4px solid #8455ee;outline-offset:5px}
+.visit,.label,.detail h1,.detail h2,.detail nav,.next,.detail button{font-family:Silkscreen,monospace}
+.visit,.label,.detail button{font-size:14px;background:#a3e635;color:#0f172a;padding:7px 12px;width:fit-content;border:2px solid #0f172a}
+.feature.project-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.feature h3{font-size:clamp(23px,3vw,40px);margin:18px 0 10px}
+.feature .visit{display:block;margin-top:24px}
+.art{display:flex;align-items:center;justify-content:center;gap:1%;height:220px;padding:5%;background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/14px 14px,#19243e;border:3px solid #0f172a}
+.art i{width:2%;background:#bca6ff;height:var(--h);transition:height .3s}
+.art i:nth-child(3n){background:#bbf7d0}
+.art i:nth-child(4n){background:#a3e635}
+.detail{margin:auto;width:min(90%,980px);background:#fffdf7;color:#0f172a;font:17px/1.65 'Plus Jakarta Sans',sans-serif;padding-bottom:60px}
+[data-night] .detail{background:#111d32;color:#fffdf7}
+.detail a{color:inherit;text-decoration:none}
+.detail nav,.next,.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.detail nav{border-bottom:3px solid;padding:22px 0;margin-bottom:54px;font-size:15px}
+.detail nav a:hover{text-decoration:underline}
+.detail h1{font-size:clamp(26px,6vw,66px);line-height:1.1;overflow-wrap:anywhere;margin:22px 0}
+.detail p{max-width:64ch;margin:12px 0 24px}
+.detail .art{height:clamp(200px,34vw,340px)}
+.controls{font-size:14px;margin:14px 0}
+.detail button{cursor:pointer}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:36px 0}
+.detail h2{font-size:21px;margin:0}
+.detail .next{padding:20px;background:#e0f2fe;border:3px solid #0f172a;box-shadow:5px 5px #0f172a;color:#0f172a;transition:.2s}
+@media(max-width:800px){.feature.project-card,.notes{grid-template-columns:1fr}.feature .art{height:155px;grid-row:1}.notes{gap:6px}}
+@media(prefers-reduced-motion:reduce){.project-card,.detail .next,.art i{transition:none}}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiteshMusic | Hitesh Kuber</title>
+<meta name="description" content="HiteshMusic is my music app. For its portfolio cover, I built a little visual instrument you can play with in silence.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../work.css">
+<script>try{if(localStorage.getItem('hk-night')==='1')document.documentElement.setAttribute('data-night','')}catch{}</script>
+</head><body class="detail">
+<nav><a href="../../index.html#projects">← Projects</a><a href="../../index.html">Hitesh Kuber</a><a href="../../index.html#contact">Contact ↗</a></nav>
+<main><span class="label">01 / Featured • Music app</span>
+<h1>HiteshMusic</h1><p>HiteshMusic is my music app. For its portfolio cover, I built a little visual instrument you can play with in silence.</p>
+<div class="art" aria-hidden="true"><i style="--h:12%"></i><i style="--h:21%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:47%"></i><i style="--h:70%"></i><i style="--h:28%"></i><i style="--h:57%"></i><i style="--h:88%"></i><i style="--h:42%"></i><i style="--h:19%"></i><i style="--h:62%"></i><i style="--h:97%"></i><i style="--h:63%"></i><i style="--h:34%"></i><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:40%"></i><i style="--h:19%"></i><i style="--h:38%"></i><i style="--h:72%"></i><i style="--h:54%"></i><i style="--h:27%"></i><i style="--h:17%"></i><i style="--h:39%"></i><i style="--h:24%"></i><i style="--h:12%"></i></div>
+<div class="controls"><span>Interactive cover · silent illustration</span><button type="button">Pattern: Pulse ↻</button></div>
+<script>
+const button=document.querySelector('button');
+let mode=0;
+button.onclick=()=>{
+ mode=(mode+1)%3;
+ button.textContent='Pattern: '+['Pulse','Wave','Steps'][mode]+' ↻';
+ document.querySelectorAll('.art i').forEach((bar,n)=>{
+ bar.style.height=mode===0?'':(mode===1?50+40*Math.sin(n*.58):15+10*(n%9))+'%';
+ });
+};
+</script>
+<div class="notes"><section><h2>A cover you can change</h2><p>Choose a pattern to redraw the bars. Each preset changes the spacing between peaks, from a regular pulse to a rolling wave.</p></section>
+<section><h2>Behind the artwork</h2><p>The cover uses the same chunky pixels and lime accents as the rest of my portfolio. The bars follow a generated pattern, so the artwork works without a microphone or audio file.</p></section></div>
+<a class="next" href="../mycap/index.html"><span>Next project</span><strong>mycap →</strong></a>
+</main></body></html>
