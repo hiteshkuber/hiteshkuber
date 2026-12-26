@@ -1,18 +1,161 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MotionOS | Hitesh Kuber</title>
-<meta name="description" content="A boxing concept for Wear OS that explores what a watch can tell you about a training session.">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../work.css">
-<script>try{if(localStorage.getItem('hk-night')==='1')document.documentElement.setAttribute('data-night','')}catch{}</script>
-</head><body class="detail">
-<nav><a href="../../index.html#projects">← Projects</a><a href="../../index.html">Hitesh Kuber</a><a href="../../index.html#contact">Contact ↗</a></nav>
-<main><span class="label">03 / Wear OS • Kotlin • In design</span>
-<h1>MotionOS</h1><p>A boxing concept for Wear OS that explores what a watch can tell you about a training session.</p>
-<div class="art" aria-hidden="true"><i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:20%"></i><i style="--h:45%"></i><i style="--h:97%"></i><i style="--h:28%"></i><i style="--h:13%"></i><i style="--h:12%"></i><i style="--h:12%"></i><i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:20%"></i><i style="--h:45%"></i><i style="--h:97%"></i><i style="--h:28%"></i><i style="--h:13%"></i><i style="--h:12%"></i><i style="--h:12%"></i><i style="--h:12%"></i><i style="--h:15%"></i><i style="--h:20%"></i><i style="--h:45%"></i><i style="--h:97%"></i><i style="--h:28%"></i><i style="--h:13%"></i><i style="--h:12%"></i><i style="--h:12%"></i></div>
-
-<div class="notes"><section><h2>From wrist to watch</h2><p>A watch can measure how the wrist moves. A fast change in acceleration could come from a punch, a block or a quick adjustment of the guard. The design challenge is deciding when to count a movement.</p></section>
-<section><h2>An honest summary</h2><p>I would show the sensor trace alongside an estimated punch count. That distinction gives a boxer a way to review a round without treating every detected movement as a confirmed hit.</p></section></div>
-<a class="next" href="../metrics-observability/index.html"><span>Next project</span><strong>Metrics &amp; observability →</strong></a>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion OS · Android &amp; Wear OS | Hitesh Kuber</title>
+<meta name="description" content="A gym tracker for Android and Wear OS by Hitesh Kuber. Follow a workout from a cached watch routine through offline logging, sync and post-workout analysis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{--ink:#101c29;--lime:#c6fa83;--line:3px solid var(--ink);margin:auto;width:min(92%,1120px);color:var(--ink);background:#fffdf6;font:500 17px/1.65 'Plus Jakarta Sans',system-ui,sans-serif}
+nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+nav,footer{padding:24px 0}
+a{color:inherit;text-underline-offset:4px}
+nav a,footer a,button,.btn,small,.code{font:400 14px/1.5 Silkscreen,monospace;text-decoration:none}
+a:hover{text-decoration:underline}button,.btn{display:inline-block;padding:11px 15px;border:var(--line);background:white;box-shadow:3px 3px var(--ink);color:var(--ink);cursor:pointer}
+button:hover,.btn:hover{transform:translateY(-2px)}
+button[aria-pressed=true],.btn{background:var(--lime)}
+:focus-visible{outline:4px solid #ee5c39;outline-offset:4px}
+header,.split,.duo{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+header,.panel,article{border:var(--line);box-shadow:6px 6px var(--ink)}
+header{background:#ddf4ff}
+.pad,article{padding:clamp(23px,4vw,52px)}
+h1,h2,h3{margin:12px 0;line-height:1.12;letter-spacing:-.05em}
+h1{font-size:clamp(45px,6.6vw,81px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:26px}
+p{margin:14px 0 24px}
+canvas{display:block;image-rendering:pixelated}
+#gym{width:100%;height:100%;min-height:320px;object-fit:cover;border-left:var(--line);background:#fdb878}
+section{margin:74px 0;scroll-margin-top:20px}
+.split{gap:6%}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.stage{display:grid;place-items:center;padding:46px 14px;overflow:hidden;position:relative;background:radial-gradient(#6c9680 1px,transparent 1.5px) 0 0/16px 16px,#183e32}
+.stage:before{content:"";position:absolute;width:37%;height:100%;background:repeating-linear-gradient(0deg,#a7dd7a 0 5px,#92c966 5px 8px);border-inline:4px solid var(--ink)}
+#face{position:relative;width:min(83%,330px);aspect-ratio:1;border-radius:50%;border:12px solid #0b1114;box-shadow:0 0 0 5px #798487,0 0 0 9px #10191c,10px 15px 0 #081a1599}
+.note{font-size:14px;line-height:1.55;margin:18px 0}
+.phone{display:grid;place-items:center;padding:28px 0;background:#e2dcff;background-image:linear-gradient(#fff5 1px,transparent 1px),linear-gradient(90deg,#fff5 1px,transparent 1px);background-size:24px 24px}
+#screen{width:min(75%,265px);border:7px solid var(--ink);border-radius:29px;box-shadow:8px 8px var(--ink);display:block}
+#photos{background:none;padding:0;border:0;box-shadow:none;display:grid;place-items:center;cursor:zoom-in;width:100%}
+dialog{background:#fffdf6;border:var(--line);max-width:96vw}dialog::backdrop{background:#101c29cc}dialog img{max-height:74vh;max-width:80vw;display:block;margin-bottom:12px}
+.duo{align-items:stretch;gap:24px}
+article{background:#ffdfaa;padding:30px}article:nth-child(2){background:#d9f7d9}article:nth-child(3){background:#ffd4db}article:nth-child(4){background:#e3ddff}
+.icons{width:76px}
+details{border-block:var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:800}
+li{margin-block:9px}
+footer{margin-top:52px;border-top:var(--line)}
+@media(max-width:820px){header,.split,.duo{grid-template-columns:1fr;gap:24px}header{gap:0}#gym{border-left:0;border-top:var(--line);min-height:auto;aspect-ratio:1.32}.phone{order:2}section{margin:46px 0}nav a,footer a,button{font-size:12px}article{padding:22px}}
+</style></head>
+<body>
+<nav><a href="../../index.html#projects">← Projects</a><a href="https://github.com/hiteshkuber/motion-os">Source on GitHub ↗</a></nav>
+<main>
+<header><div class="pad"><small>Android + Wear OS / Prototype</small><h1>Motion OS</h1>
+<p>I built a gym tracker for the moments when my phone stays in the locker. I can start a saved routine on my Galaxy Watch8, log sets between lifts and review the session on my phone after reconnecting.</p>
+<a class="btn" href="#wrist">Follow a workout ↓</a></div>
+<canvas id="gym" width="180" height="150" role="img" aria-label="Pixel art of a green gym buddy lifting a barbell above a rooftop gym at sunset"></canvas></header>
+<section class="split" id="wrist">
+<div><small>01 / On the wrist</small><h2>One set at a time</h2>
+<p>I cache routines on the watch so a workout can start offline. The guide counts completed sets and moves to the next unfinished exercise. Try the four stages below.</p>
+<div id="watch" class="choices"></div>
+<p id="hint" aria-live="polite"></p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/33a5cf8">Guided routines ↗</a>
+</div>
+<div><div class="stage panel"><img id="face" src="assets/watch-home.svg" alt="Motion OS watch home"></div>
+<p class="note">Illustrated watch previews based on my Kotlin layouts. All workout values are examples.</p></div>
+</section>
+<section class="split">
+<div class="phone panel"><button id="photos" aria-label="Enlarge phone screen"><img id="screen" src="assets/demo-analytics.png" alt="Analytics"></button></div>
+<div><small>02 / On the phone</small><h2>What changed since last week?</h2>
+<p>I built the phone interface with HTML, CSS and JavaScript inside an Android WebView. Kotlin handles the connection to the watch. The phone keeps the full workout history locally.</p>
+<div class="choices" id="gallery"></div><p id="caption" aria-live="polite"></p>
+<p class="note" id="origin"></p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/a5594b7">Analytics implementation ↗</a></div>
+</section>
+<section><small>03 / Engineering decisions</small><h2>What happens between devices?</h2>
+<div class="duo">
+<article><canvas class="icons" width="24" height="24"></canvas><h3>Count a set once</h3>
+<p>A workout can start on the phone and continue on the watch. I merge watch logs into the phone session and track revisions so an older update can’t overwrite newer watch data. Phone-only sets and edits stay on the phone.</p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/92d16b1">Session history ↗</a></article>
+<article><canvas class="icons" width="24" height="24"></canvas><h3>Keep the clock in sync</h3>
+<p>I added a shared rest countdown and a vibration on the watch. The default timer gives heavy compound lifts 120 seconds, accessories 60 and other movements 90. The lifter can override it or switch it off.</p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/be78630">Rest timer ↗</a></article>
+<article><canvas class="icons" width="24" height="24"></canvas><h3>Leave gaps in the chart</h3>
+<p>I keep one valid heart-rate reading per 15-second window and leave longer gaps visible. When a session is too large for the Wear OS message limit, I prioritize the sets and summary over the chart.</p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/114909c">Session heart rate ↗</a></article>
+<article><canvas class="icons" width="24" height="24"></canvas><h3>Suggest the next lift</h3>
+<p>I use previous sets and routine targets to suggest progression. Lifters can adjust the plan for a single workout without rewriting their saved template. The recovery map estimates recent muscle work from logged sets.</p>
+<a class="code" href="https://github.com/hiteshkuber/motion-os/commit/92895da">Progression ↗</a> · <a class="code" href="https://github.com/hiteshkuber/motion-os/commit/118ed8c">Recovery ↗</a></article>
+</div></section>
+<section><small>04 / Verification</small><h2>Testing the handoff</h2>
+<p>In the gym, a connection can drop between two sets. My test cases cover delayed watch logs, mixed-device set counts, changes to a routine and heart-rate readings that arrive after a session ends.</p>
+<details><summary>Five test suites and the limits of this prototype</summary>
+<p>The <a href="https://github.com/hiteshkuber/motion-os/tree/33a5cf8/tests">five Node.js suites</a> passed at revision 33a5cf8. They cover workouts, guided sessions, analytics, heart-rate handling and earlier health calculations. Daily health tracking is paused in this build.</p>
+<p>Bluetooth reconnection, sensor availability and haptics still need hardware testing. Starting separate sessions on both devices while offline can create two histories. Calories and recovery are estimates.</p></details></section>
+<footer><a href="../../index.html#contact">Contact Hitesh ↗</a><a href="../metrics-observability/index.html">Next · Observability →</a></footer>
+</main>
+<dialog id="zoom"><img alt=""><form method="dialog"><button>Close ×</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+function tabs(id,items,select){
+ const row=$(id);
+ items.forEach(([key,name,desc],i)=>{
+  const b=document.createElement('button');b.textContent=name;row.append(b);
+  b.onclick=()=>{for(let child of row.children)child.setAttribute('aria-pressed',child===b);select(key,name,desc)};
+  b.setAttribute('aria-pressed',false);
+ });
+ row.firstChild.click()
+}
+tabs('watch',[
+ ['home','Start','Start Gym opens a free session. Routines opens the plans saved on the watch.'],
+ ['routines','Routine','Choose a cached push, pull or legs workout. The last sync supplies prior performance.'],
+ ['log','Log a set','I put the primary action near the center of the round screen. One tap logs the suggested weight and reps.'],
+ ['rest','Rest','With the set saved, the countdown starts and the next set is ready to edit.']
+],(key,name,desc)=>{$('face').src='assets/watch-'+key+'.svg';$('face').alt=name+' watch illustration';$('hint').textContent=desc});
+const realFiles=[];
+let revision=0;
+tabs('gallery',[
+ ['analytics','Analytics','Compare volume across time windows, inspect personal records and see how training is distributed across muscle groups.'],
+ ['train','Train','Start a session or choose a routine. I added a gym buddy whose expression changes with training activity.'],
+ ['recovery','Recovery','The front and back views show which muscle groups were worked recently. Tap a region in the app for details.'],
+ ['history','History','Search by exercise or workout, review a session and correct mistakes in the log.'],
+ ['pulse','Heart rate','Drag across the chart in the app to read the nearest sample. Shortening the session hides readings after its new end.'],
+ ['awards','Badges','Eight achievements are calculated from saved workouts. Correcting or deleting a session updates the results.']
+],(key,name,desc)=>{
+ const n=++revision;
+ function load(real){
+  const img=new Image();
+  img.onload=()=>{if(n!==revision)return;$('screen').src=img.src;$('screen').alt='Motion OS · '+name;$('caption').textContent=desc;$('origin').textContent=real?'Android phone capture · Tap to enlarge':'App interface rendered with sample workouts · Tap to enlarge'};
+  if(real)img.onerror=()=>load(false);
+  img.src='assets/'+(real?'phone-':'demo-')+key+'.png'
+ }
+ load(realFiles.includes(key))
+});
+$('photos').onclick=()=>{let pic=$('zoom').querySelector('img');pic.src=$('screen').src;pic.alt=$('screen').alt;$('zoom').showModal()};
+let ctx=$('gym').getContext('2d');
+const ink='#101c29',lime='#b8f970',sun='#fff2ad';
+function r(x,y,w,h,c=ink){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function circle(x,y,d,c){for(let i=-d;i<=d;i++){let a=Math.floor(Math.sqrt(d*d-i*i));r(x-a,y+i,2*a+1,1,c)}}
+;['#8169bf','#aa7cca','#e592bb','#ffaca2','#ffca90','#ffe89d'].forEach((c,i)=>r(0,17*i,180,17,c));
+circle(126,61,27,sun);
+for(let i=0;i<6;i++)r(99,60+i*4,55,1+i%2,'#ffc292');
+for(let i=0;i<20;i++){let x=(i*43)%180,y=(i*37)%54;r(x,y,1,1,sun);if(i%4==0){r(x-2,y,5,1,sun);r(x,y-2,1,5,sun)}}
+for(let j=0;j<2;j++)for(let i=0;i<20;i++){let x=i*10,y=64+(i*17+j*8)%28+j*20,c=j?'#364765':'#83649a';r(x,y,11,60,c);r(x+2,y-4,5,4,c);for(let k=y+3;k<115;k+=6)r(x+2,k,3,2,i%2?sun:'#ff97aa')}
+r(0,110,180,40);r(0,113,180,37,'#56507d');for(let y of [118,128,144])r(0,y,180,2);
+for(let i=-4;i<=4;i++)for(let y=0;y<37;y++)r(90+i*(18+Math.floor(y*.38)),113+y,2,1);
+r(50,126,80,5);r(57,131,66,2);
+function buddy(){
+ for(let x of [59,109]){r(x,48,13,39);r(x+3,51,7,33,lime);r(x,116,13,12);r(x+3,117,7,8,lime)}
+ circle(90,92,34,ink);circle(90,92,31,lime);r(73,84,6,10);r(101,84,6,10);r(65,96,10,4,'#ff8c94');r(105,96,10,4,'#ff8c94');r(83,98,14,4);r(80,95,4,4);r(96,95,4,4);r(59,75,62,6);r(60,75,60,3,'#fffcef');r(89,65,4,9);r(86,68,10,3);
+ r(22,43,136,9);r(24,45,132,3,'#e3ebfa');
+ for(let x of [33,132]){r(x,27,15,40);r(x+3,30,9,32,'#8474dd');r(x+3,30,3,32,'#deceff')}
+ for(let x of [23,148]){r(x,33,9,29);r(x+3,36,3,22,'#a99aef')}
+ for(let x of [59,109]){r(x,40,13,15);r(x+3,43,7,9,lime)}
+}
+buddy();
+document.querySelectorAll('.icons').forEach((el,i)=>{
+ ctx=el.getContext('2d');el.setAttribute('aria-hidden',true);
+ if(!i){r(1,2,11,20);r(3,4,7,14,'#fff8da');r(14,2,6,20);circle(17,12,6,ink);circle(17,12,4,lime)}
+ if(i===1){r(9,0,6,4);circle(12,13,10,ink);circle(12,13,8,sun);r(11,7,2,7);r(12,12,5,2)}
+ if(i===2){for(let j=0;j<10;j++){let d=j<3?j:Math.max(0,10-j);r(1+Math.max(0,j-4)*2,3+j*2,22-Math.max(0,j-4)*4,2,'#e45069')}r(1,11,22,2);r(9,7,2,6);r(13,11,2,6)}
+ if(i===3){for(let j=0;j<3;j++){r(2+7*j,14-5*j,6,8+5*j);r(3+7*j,15-5*j,4,5+5*j,lime)}}
+});
+</script></body></html>
