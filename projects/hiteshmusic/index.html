@@ -1,29 +1,165 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HiteshMusic | Hitesh Kuber</title>
-<meta name="description" content="HiteshMusic is my music app. For its portfolio cover, I built a little visual instrument you can play with in silence.">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../work.css">
-<script>try{if(localStorage.getItem('hk-night')==='1')document.documentElement.setAttribute('data-night','')}catch{}</script>
-</head><body class="detail">
-<nav><a href="../../index.html#projects">← Projects</a><a href="../../index.html">Hitesh Kuber</a><a href="../../index.html#contact">Contact ↗</a></nav>
-<main><span class="label">01 / Featured • Music app</span>
-<h1>HiteshMusic</h1><p>HiteshMusic is my music app. For its portfolio cover, I built a little visual instrument you can play with in silence.</p>
-<div class="art" aria-hidden="true"><i style="--h:12%"></i><i style="--h:21%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:47%"></i><i style="--h:70%"></i><i style="--h:28%"></i><i style="--h:57%"></i><i style="--h:88%"></i><i style="--h:42%"></i><i style="--h:19%"></i><i style="--h:62%"></i><i style="--h:97%"></i><i style="--h:63%"></i><i style="--h:34%"></i><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:40%"></i><i style="--h:19%"></i><i style="--h:38%"></i><i style="--h:72%"></i><i style="--h:54%"></i><i style="--h:27%"></i><i style="--h:17%"></i><i style="--h:39%"></i><i style="--h:24%"></i><i style="--h:12%"></i></div>
-<div class="controls"><span>Interactive cover · silent illustration</span><button type="button">Pattern: Pulse ↻</button></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HiteshMusic • Hitesh Kuber</title>
+  <meta name="description" content="How I customized SimpMusic for Android with real-time audio visualization, imported fonts, on-device recaps and personal profiles.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+  <style>
+    *{box-sizing:border-box}
+    :root{--ink:#12182f;--paper:#fffdf4;--green:#b2f354;--line:3px solid var(--ink);--pixel:Silkscreen,monospace}
+    body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.7 'Plus Jakarta Sans',system-ui,sans-serif}
+    main,nav,footer{width:min(1120px,91%);margin:auto}
+    a{color:inherit;text-underline-offset:4px}
+    nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    nav,footer{padding:25px 0}
+    nav a,footer a,.btn,button,small,.commit{font:400 14px/1.4 var(--pixel);text-decoration:none}
+    nav a:hover,footer a:hover,.commit:hover{text-decoration:underline}
+    .box,.btn,button{border:var(--line);box-shadow:5px 5px var(--ink)}
+    .btn,button{display:inline-block;color:var(--ink);background:var(--green);padding:12px 16px;cursor:pointer;transition:.18s}
+    .btn:hover,button:hover{transform:translate(-2px,-2px)}
+    :focus-visible{outline:4px solid #e23b83;outline-offset:4px}
+    .hero{display:grid;grid-template-columns:1.08fr 1fr;background:#e3f3ff;overflow:hidden}
+    .intro{padding:clamp(22px,4vw,58px);align-self:center}
+    h1,h2,h3,p{margin:0}
+    h1{font:800 clamp(35px,5.6vw,72px)/1.12 'Plus Jakarta Sans',system-ui;letter-spacing:-.065em;margin:18px 0}
+    h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.18;margin:12px 0 20px}
+    h3{font-size:25px;line-height:1.2;letter-spacing:-.03em}
+    p{margin:14px 0 24px;max-width:63ch}
+    canvas{image-rendering:pixelated;display:block}
+    #scene{width:100%;height:100%;object-fit:cover;background:#463980}
+    .cover{position:relative;min-height:340px;border-left:var(--line);overflow:hidden}
+    .cover canvas{position:absolute;inset:0}
+    section{margin:76px 0;scroll-margin-top:30px}
+    #screens{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:center}
+    [hidden]{display:none!important}
+    figure{margin:0;text-align:center}
+    figure img{width:100%;border:7px solid var(--ink);border-radius:28px;display:block;box-shadow:6px 7px var(--ink);background:#232943}
+    figcaption{margin-top:18px;font:15px var(--pixel)}
+    .dark{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:clamp(22px,4vw,48px);align-items:center;box-shadow:6px 6px #aa90fd}
+    .dark small,.dark a{color:var(--green)}
+    #scope{width:100%;background:#222945;border:2px solid #565d86}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+    button{background:#eee9ff;padding:9px 11px;font-size:12px;box-shadow:none;border:0}
+    button[aria-pressed=true]{background:var(--green)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+    article{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
+    article .row{margin-bottom:25px}
+    article canvas{width:82px;height:82px}
+    article a{margin-top:auto;align-self:flex-start}
+    article:nth-child(1){background:#e6dcff}
+    article:nth-child(2){background:#ffdfae}
+    article:nth-child(3){background:#cef6d9}
+    article:nth-child(4){background:#ffcde1}
+    footer{border-top:var(--line);margin-top:55px}
+    @media(max-width:850px){.hero,.dark{grid-template-columns:1fr}.cover{border:0;border-top:var(--line);min-height:0;aspect-ratio:1.5}#screens{grid-template-columns:1fr 1fr;gap:16px}#screens div{grid-column:1/-1}.grid{grid-template-columns:1fr}section{margin:48px 0}figure img{border-width:4px;border-radius:18px}nav a,footer a{font-size:12px}}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  </style></head>
+<body>
+<nav><a href="../../index.html#projects">← All projects</a><a href="https://github.com/hiteshkuber/HiteshMusic">GitHub ↗</a></nav>
+<main>
+  <header class="hero box">
+    <div class="intro">
+      <small>Android / Open-source fork</small>
+      <h1>HiteshMusic</h1>
+      <p>I forked <a href="https://github.com/maxrave-dev/SimpMusic">SimpMusic</a> to make the player feel like mine. I wanted to see the sound, pick my own typeface and look back at a month of listening without signing in.</p>
+      <a class="btn" href="#sound">Explore my changes ↓</a>
+    </div>
+    <div class="cover"><canvas id="scene" width="180" height="150" role="img" aria-label="Pixel art of a headphone-wearing cat and cassette player overlooking a city at sunset"></canvas></div>
+  </header>
+  <section id="screens" hidden>
+    <div><small>Side A / Android</small><h2>On my phone</h2><p>SimpMusic gave me the browsing and playback experience. I built my changes around the two screens I use most, Home and the player.</p></div>
+  </section>
+  <section class="dark" id="sound">
+    <div><small>01 / Audio visualizer</small>
+      <h2>See the sound</h2>
+      <p>I connected Android’s Visualizer API to the active playback session. For the bars, I read frequency data using an FFT. For the waveform, I draw the changing audio samples directly.</p>
+      <p>I made the mode a saved preference and added an off option. Android asks for microphone permission before the visualizer can run.</p>
+      <a class="commit" href="https://github.com/hiteshkuber/HiteshMusic/commit/bc9cbe3">View code · bc9cbe3 ↗</a></div>
+    <div><canvas id="scope" width="160" height="84" aria-label="Illustration of the selected visualization mode" role="img"></canvas>
+      <div class="controls"><button aria-pressed="true">Bars</button><button aria-pressed="false">Mirror</button><button aria-pressed="false">Waveform</button><button id="pause">Pause</button></div>
+      <small>Silent demo · simulated signal</small></div>
+  </section>
+  <section><small>Side B / Kotlin + Jetpack Compose</small><h2>What else I changed</h2>
+    <div class="grid">
+      <article class="box"><div class="row"><small>02 / Typography</small><canvas width="24" height="24"></canvas></div>
+        <h3>Bring your own font</h3>
+        <p>I added a preview for TTF and OTF files so I could check letterforms and numbers before applying a font. The app saves imported fonts locally and remembers the selection. Switching back to Poppins keeps the collection intact.</p>
+        <a class="commit" href="https://github.com/hiteshkuber/HiteshMusic/commit/cc4c3d0">View code · cc4c3d0 ↗</a></article>
+      <article class="box"><div class="row"><small>03 / Listening history</small><canvas width="24" height="24"></canvas></div>
+        <h3>A recap on my own terms</h3>
+        <p>I removed the sign-in screens and connected listening insights to local play history. I can choose a period, see which artists I kept coming back to and compare listening time with the previous period. I can also pause history or clear it.</p>
+        <a class="commit" href="https://github.com/hiteshkuber/HiteshMusic/commit/65d1864">View code · 65d1864 ↗</a></article>
+      <article class="box"><div class="row"><small>04 / Local profile</small><canvas width="24" height="24"></canvas></div>
+        <h3>A face for the home screen</h3>
+        <p>I built an on-device profile editor with a display name, photo picker and animal avatars. I can preview a new look before saving it, then open my listening insights from the same profile menu.</p>
+        <a class="commit" href="https://github.com/hiteshkuber/HiteshMusic/commit/04883bf">View code · 04883bf ↗</a></article>
+      <article class="box"><div class="row"><small>05 / Interface</small><canvas width="24" height="24"></canvas></div>
+        <h3>Color, glass and depth</h3>
+        <p>I started with <a href="https://github.com/hiteshkuber/HiteshMusic/commit/23a97a9">custom themes</a> and gave the fork its own <a href="https://github.com/hiteshkuber/HiteshMusic/commit/40c8f03">icon and application ID</a>. Then I experimented with translucent layers and reflective edges in menus, captions, dialogs and playback controls.</p>
+        <a class="commit" href="https://github.com/hiteshkuber/HiteshMusic/commit/0e08bae">View code · 0e08bae ↗</a></article>
+    </div></section>
+  <a class="btn" href="https://github.com/hiteshkuber/HiteshMusic/compare/28ae0bc...bdc498f">Compare my changes ↗</a>
+</main>
+<footer><a href="../../index.html">Hitesh Kuber</a><a href="../mycap/index.html">Next project · mycap →</a></footer>
 <script>
-const button=document.querySelector('button');
-let mode=0;
-button.onclick=()=>{
- mode=(mode+1)%3;
- button.textContent='Pattern: '+['Pulse','Wave','Steps'][mode]+' ↻';
- document.querySelectorAll('.art i').forEach((bar,n)=>{
- bar.style.height=mode===0?'':(mode===1?50+40*Math.sin(n*.58):15+10*(n%9))+'%';
- });
-};
-</script>
-<div class="notes"><section><h2>A cover you can change</h2><p>Choose a pattern to redraw the bars. Each preset changes the spacing between peaks, from a regular pulse to a rolling wave.</p></section>
-<section><h2>Behind the artwork</h2><p>The cover uses the same chunky pixels and lime accents as the rest of my portfolio. The bars follow a generated pattern, so the artwork works without a microphone or audio file.</p></section></div>
-<a class="next" href="../mycap/index.html"><span>Next project</span><strong>mycap →</strong></a>
-</main></body></html>
+  const $=id=>document.getElementById(id);
+  for(const [file,title] of [['01-home','Home'],['02-player','Player']]){
+   const fig=document.createElement('figure'),pic=new Image(),cap=document.createElement('figcaption');
+   fig.hidden=true;pic.alt='HiteshMusic '+title+' screen on Android';cap.textContent=title;
+   fig.append(pic,cap);$('screens').append(fig);
+   pic.onload=()=>{fig.hidden=false;$('screens').hidden=false};
+   pic.src='assets/screenshots/'+file+'.png';
+  }
+  const ink='#131931',white='#fff9dc',pink='#ff8e9e',mint='#abf5c9';
+  let ctx=$('scene').getContext('2d');
+  function box(x,y,w,h,c=ink){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+  function disk(x,y,r,c){for(let i=-r;i<=r;i++){let n=Math.floor(Math.sqrt(r*r-i*i));box(x-n,y+i,2*n+1,1,c)}}
+  let seed=70;
+  function rand(n){seed=seed*16807%2147483647;return Math.floor(n*seed/2147483647)}
+  ;['#443881','#6249a0','#8058b0','#a66aba','#da7fb5','#ff989e','#ffb085','#ffd08d'].forEach((c,i)=>box(0,i*12,180,13,c));
+  disk(118,68,29,'#ffec9e');
+  for(let y=64;y<93;y+=5)box(88,y,61,1+(y-64)/12|0,'#ff9e96');
+  for(let i=0;i<43;i++){let x=rand(180),y=rand(46);box(x,y,1,1,white);if(i%7===0){box(x-2,y,5,1,white);box(x,y-2,1,5,white)}}
+  for(let i=0;i<10;i++){let x=rand(180),y=38+rand(39);box(x,y,12+rand(20),2,'#ffb7bf');box(x+6,y-2,7,2,'#ffb7bf')}
+  for(let j=0;j<2;j++)for(let x=0;x<180;){let w=6+rand(12),y=72+rand(25)+j*13,c=j?ink:'#554584';box(x,y,w,60,c);box(x+2,y-4,3,4,c);if(rand(2))box(x+3,y-11,1,9,c);for(let a=x+2;a<x+w-1;a+=4)for(let b=y+3;b<126;b+=5)if(rand(3))box(a,b,2,2,rand(2)?'#ffce89':'#b48acb');x+=w+1}
+  box(0,119,180,31);box(0,121,180,4,'#8863ad');box(0,125,180,3,'#48355f');
+  function cat(x,y,s){
+   const p=(a,b,w,h,c)=>box(x+a*s,y+b*s,w*s,h*s,c);
+   p(3,4,14,2);p(1,6,18,10);p(3,15,14,3);p(4,17,12,2);
+   for(let k of [2,13]){p(k,1,5,6);p(k+1,2,3,5,pink)}
+   p(3,6,14,9,'#ffb855');p(4,15,12,2,white);p(6,12,8,4,white);
+   for(let k of [5,13]){p(k,9,2,3);p(k,9,1,1,white);p(k-1,13,3,1,pink)}
+   p(9,12,2,1);p(8,14,1,1);p(11,14,1,1);
+   p(5,0,10,2);p(3,1,3,2);p(14,1,3,2);p(6,0,8,1,mint);
+   for(let k of [0,16]){p(k,7,4,8);p(k+1,8,2,6,mint)}
+  }
+  cat(37,68,3);
+  box(107,99,43,30);box(109,101,39,24,mint);box(112,104,33,15);box(115,106,27,10,'#8b70cd');
+  for(let x of [120,137]){disk(x,111,4,white);disk(x,111,2,ink)}
+  box(116,121,24,2);box(97,113,3,8);box(97,121,12,2);
+  for(let [x,y] of [[82,39],[41,51],[68,55]]){box(x,y,2,10,ink);box(x,y,7,3);box(x-4,y+8,6,4)}
+  document.querySelectorAll('article canvas').forEach((el,i)=>{
+   ctx=el.getContext('2d');el.setAttribute('aria-hidden','true');
+   if(i===0){box(3,1,18,22);box(5,3,14,18,white);box(7,6,10,3);box(10,9,4,7);box(8,16,8,2)}
+   if(i===1){box(1,2,22,20);box(3,4,18,16,white);for(let j=0;j<4;j++)box(5+j*4,14-j*3,3,5+j*3,j%2?pink:'#8272d6')}
+   if(i===2)cat(2,3,1);
+   if(i===3)for(let j=0;j<3;j++){box(1+j*3,8-j*3,16,14);box(3+j*3,10-j*3,12,10,[pink,'#b399ff',mint][j]);box(4+j*3,11-j*3,6,1,white)}
+  });
+  ctx=$('scope').getContext('2d');
+  let mode=0,t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pause=$('pause');
+  function draw(){
+   ctx.clearRect(0,0,160,84);
+   for(let i=4;i<160;i+=8)for(let j=4;j<84;j+=8)box(i,j,1,1,'#495376');
+   for(let x=4;x<156;x+=mode===2?1:5){
+   let v=Math.sin(x*.14+t)*Math.cos(x*.052-t*.6),h=4+Math.round(61*Math.abs(v));
+   if(mode===2)box(x,41+Math.round(30*v),2,3,mint);
+   else for(let y=0;y<h;y+=4)box(x,mode?42-(h>>1)+y:75-y,4,3,y>43?pink:y>25?white:mint);
+   }}
+  document.querySelectorAll('.controls button:not(#pause)').forEach((b,i,a)=>b.onclick=()=>{mode=i;a.forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+  function update(){pause.textContent=paused?'Animate':'Pause';draw()}
+  pause.onclick=()=>{paused=!paused;update()};update();
+  setInterval(()=>{if(!paused&&$('scope').getBoundingClientRect().top<innerHeight&&$('scope').getBoundingClientRect().bottom>0){t+=.085;draw()}},65);
+</script></body></html>
