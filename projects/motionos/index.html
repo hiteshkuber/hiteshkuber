@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+(() => {
+  function applyPortfolioTheme() {
+    try {
+      document.documentElement.toggleAttribute('data-night', localStorage.getItem('hk-night') === '1');
+    } catch {}
+  }
+  applyPortfolioTheme();
+  window.addEventListener('pageshow', applyPortfolioTheme);
+  window.addEventListener('storage', applyPortfolioTheme);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion OS · Android &amp; Wear OS | Hitesh Kuber</title>
@@ -44,7 +56,21 @@ summary{cursor:pointer;font-weight:800}
 li{margin-block:9px}
 footer{margin-top:52px;border-top:var(--line)}
 @media(max-width:820px){header,.split,.duo{grid-template-columns:1fr;gap:24px}header{gap:0}#gym{border-left:0;border-top:var(--line);min-height:auto;aspect-ratio:1.32}.phone{order:2}section{margin:46px 0}nav a,footer a,button{font-size:12px}article{padding:22px}}
-</style></head>
+</style><style>
+html[data-night]{color-scheme:dark;background:#0b1222}
+[data-night] body{background:#0b1222;color:#f6f7ff;--line:3px solid #526581}
+[data-night] .hero,[data-night] header{background:#1b2940}
+[data-night] article:nth-child(1){background:#302848}
+[data-night] article:nth-child(2){background:#413126}
+[data-night] article:nth-child(3){background:#153b35}
+[data-night] article:nth-child(4){background:#41283e}
+[data-night] .phone{background-color:#292441;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px)}
+[data-night] dialog{background:#1b2940;color:#f6f7ff}
+[data-night] .dark{background:#18243b}
+[data-night] :is(.box,header,.panel,article){box-shadow:6px 6px #050916}
+[data-night] :focus-visible{outline-color:#bda7ff}
+</style>
+</head>
 <body>
 <nav><a href="../../index.html#projects">← Projects</a><a href="https://github.com/hiteshkuber/motion-os">Source on GitHub ↗</a></nav>
 <main>
