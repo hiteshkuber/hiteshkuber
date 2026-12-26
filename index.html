@@ -296,46 +296,35 @@
       padding: 4px 9px;
     }
 
-    /* Projects */
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .project-card {
-      background: var(--cream);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .project-icon {
-      width: 64px;
-      height: 64px;
-      border: 2px solid var(--navy);
-      box-shadow: 3px 3px 0 var(--navy);
-      image-rendering: pixelated;
-      background: #fff;
-    }
-    .status-pill {
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      padding: 4px 9px;
-      border: 2px solid var(--navy);
-      font-weight: 700;
-    }
-    .status-demo { background: var(--lime); }
-    .status-design { background: var(--warm); }
-    .status-internal { background: #E2E8F0; }
-    .project-title { font-family: var(--font-pixel); font-size: 18px; margin-bottom: 10px; }
-    .project-desc { color: var(--slate); font-size: 15.5px; }
-
+    /* Compact project directory */
+    #projects{scroll-margin-top:76px;padding:58px 0 66px}
+    .project-head,.filters,.project-pager,.project-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+    .project-head{justify-content:space-between;gap:20px;margin-bottom:26px}
+    .project-head h2{margin:0}
+    #projects [hidden]{display:none}
+    #projects button,.project-foot,.project-count{font:400 12px/1.5 var(--font-pixel)}
+    #projects button{cursor:pointer;color:var(--navy);background:#fffdf7;border:2px solid var(--navy);box-shadow:3px 3px var(--navy);padding:10px 14px}
+    #projects button[aria-pressed=true]{background:var(--lime);transform:translate(2px,2px);box-shadow:1px 1px var(--navy)}
+    #projects button:disabled{opacity:.55;cursor:default}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}
+    .project-card{display:grid;grid-template-columns:112px 1fr;background:var(--cream);border:var(--border);box-shadow:var(--shadow);min-width:0}
+    .project-art{display:grid;place-items:center;background-color:var(--tint);background-image:radial-gradient(#0f172a24 1px,transparent 1px);background-size:10px 10px;border-right:var(--border)}
+    .project-art svg{width:76px;max-width:85%;height:auto}
+    .project-body{padding:19px 21px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .project-title{font:700 18px/1.3 var(--font-pixel);overflow-wrap:anywhere}
+    .project-desc{color:var(--slate);font-size:15px;line-height:1.5;margin:8px 0 17px}
+    .project-foot{margin-top:auto;width:100%;justify-content:space-between;font-size:11px;gap:5px}
+    .project-open{display:inline-flex;align-items:center;gap:7px}
+    .project-open b{display:grid;place-items:center;background:var(--lime);border:2px solid var(--navy);color:var(--navy);width:29px;height:29px;font:700 18px/1 system-ui}
+    .project-pager{margin-top:28px;justify-content:center;gap:20px}
+    #projects :focus-visible{outline:4px solid #8b5cf6;outline-offset:5px}
+    @media(hover:hover){.project-card:hover{transform:translate(-2px,-3px);box-shadow:8px 9px var(--navy)}.project-card:hover svg{transform:translateY(-4px)}#projects button:not(:disabled):hover{background:var(--mint)}}
+    @media(prefers-reduced-motion:no-preference){.project-card,.project-art svg{transition:transform .18s,box-shadow .18s}}
+    @media(max-width:1050px){.project-card{grid-template-columns:82px 1fr}.project-body{padding:16px}.project-title{font-size:16px}}
+    @media(max-width:800px){#projects{padding:40px 0}.projects-grid{grid-template-columns:1fr;gap:16px}.project-card{grid-template-columns:76px 1fr}.project-head{margin-bottom:20px}}
+    @media(max-width:490px){.project-card{grid-template-columns:60px 1fr}.project-body{padding:14px 12px}.project-title{font-size:15px}.project-desc{font-size:14px;margin:6px 0 12px}.project-foot{font-size:10px}#projects button{font-size:11px;padding:10px}.project-open{font-size:0;gap:0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    
     /* About */
     .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
     .about-copy p + p { margin-top: 16px; }
@@ -387,7 +376,7 @@
     .back-top:hover { background: var(--lime); }
 
     @media (max-width: 900px) {
-      .projects-grid, .about-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .hero { padding: 68px 0 90px; }
@@ -438,7 +427,7 @@
     #spark {position:absolute;font:bold 20px monospace;color:#d9f99d;bottom:74px;left:0;pointer-events:none}
   </style>
   <script>try {if(localStorage.getItem('hk-night')==='1')document.documentElement.setAttribute('data-night','')}catch {}</script>
-<link rel="stylesheet" href="projects/work.css">
+
 </head>
 <body id="top">
 
@@ -552,70 +541,127 @@
     </div>
   </section>
 
-  <section id="projects" class="section section-projects">
+  <section id="projects" class="section section-projects" aria-labelledby="selected">
     <div class="container">
-      <h2>Built with purpose.</h2>
-      <p class="section-intro">
-        A selection of engineering projects and contributions that reflect how I explore systems, build useful tools, and make software easier to work with.
-      </p>
-      <div class="projects-grid">
-        <a class="project-card feature" href="projects/hiteshmusic/index.html">
-          <div><span class="label">Featured • Music app</span>
-          <h3 class="project-title">HiteshMusic</h3>
-          <p class="project-desc">My music app, with an interactive pixel waveform on its project page. Try three visual patterns.</p>
-          <span class="visit">Explore project →</span></div>
-          <div class="art" aria-hidden="true"><i style="--h:12%"></i><i style="--h:21%"></i><i style="--h:38%"></i><i style="--h:18%"></i><i style="--h:47%"></i><i style="--h:70%"></i><i style="--h:28%"></i><i style="--h:57%"></i><i style="--h:88%"></i><i style="--h:42%"></i><i style="--h:19%"></i><i style="--h:62%"></i><i style="--h:97%"></i><i style="--h:63%"></i><i style="--h:34%"></i><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:40%"></i><i style="--h:19%"></i><i style="--h:38%"></i><i style="--h:72%"></i><i style="--h:54%"></i><i style="--h:27%"></i><i style="--h:17%"></i><i style="--h:39%"></i><i style="--h:24%"></i><i style="--h:12%"></i></div>
-        </a>
-        <a class="project-card" href="projects/mycap/index.html">
-          <div>
-            <div class="project-top">
-              <img id="iconMycapImg" class="project-icon" alt="Pixel-art server and tool icon for mycap" />
-              <span class="status-pill status-demo">Demo</span>
-            </div>
-            <h3 class="project-title">mycap</h3>
-            <p class="project-desc">
-              A Python MCP server built with FastMCP to explore tool discovery and structured access. It includes sample tools and a test suite that passed all seven checks.
-            </p>
-          </div>
-          <div class="tag-row">
-            <span class="tag">Python</span><span class="tag">FastMCP</span><span class="tag">Tooling</span>
-          </div>
-        <span class="visit">Explore project →</span></a>
-
-        <a class="project-card" href="projects/motionos/index.html">
-          <div>
-            <div class="project-top">
-              <img id="iconMotionImg" class="project-icon" alt="Pixel-art smartwatch and movement icon for MotionOS" />
-              <span class="status-pill status-design">In design</span>
-            </div>
-            <h3 class="project-title">MotionOS</h3>
-            <p class="project-desc">
-              A personal boxing and movement-analysis concept for Wear OS. It explores how watch sensors can recognize punch-like movement and summarize a session, while clearly distinguishing measured data from estimates.
-            </p>
-          </div>
-          <div class="tag-row">
-            <span class="tag">Wear OS</span><span class="tag">Kotlin</span><span class="tag">Sensors</span>
-          </div>
-        <span class="visit">Explore project →</span></a>
-
-        <a class="project-card" href="projects/metrics-observability/index.html">
-          <div>
-            <div class="project-top">
-              <img id="iconObsImg" class="project-icon" alt="Pixel-art dashboard chart icon for Metrics and observability" />
-              <span class="status-pill status-internal">Internal</span>
-            </div>
-            <h3 class="project-title">Metrics &amp; observability</h3>
-            <p class="project-desc">
-              Built Grafana dashboards for product metrics and shared practical guidance on queries, panels, and dashboards so teams can use monitoring data to make informed decisions.
-            </p>
-          </div>
-          <div class="tag-row">
-            <span class="tag">Grafana</span><span class="tag">KQL</span><span class="tag">Azure Data Explorer</span>
-          </div>
-        <span class="visit">Explore project →</span></a>
+      <div class="project-head">
+        <h2 id="selected">Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button data-filter="tools" aria-pressed="false">Tools &amp; data</button>
+        </div>
       </div>
+      <!-- Add projects by copying one link below. Set data-group to mobile or tools. -->
+      <div class="projects-grid" id="portfolio-grid">
+        <a class="project-card" data-group="mobile" href="projects/motionos/index.html">
+          <div class="project-art" aria-hidden="true" style="--tint:#FEF3C7"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        
+        <rect x="11" y="2" width="10" height="5" fill="#334155"/>
+        <rect x="11" y="25" width="10" height="5" fill="#334155"/>
+        <rect x="7" y="6" width="18" height="20" fill="#0F172A"/>
+        <rect x="25" y="13" width="2" height="6" fill="#0F172A"/>
+        <rect x="9" y="8" width="14" height="16" fill="#1E293B"/>
+        <rect x="10" y="15" width="3" height="2" fill="#38BDF8"/>
+        <rect x="13" y="11" width="2" height="6" fill="#A3E635"/>
+        <rect x="15" y="14" width="2" height="6" fill="#F87171"/>
+        <rect x="17" y="12" width="2" height="5" fill="#A3E635"/>
+        <rect x="19" y="15" width="3" height="2" fill="#38BDF8"/>
+      </svg></div>
+          <div class="project-body">
+            <h3 class="project-title">Motion OS</h3>
+            <p class="project-desc">Log sets offline on a watch, then sync to Android to review heart rate and training trends.</p>
+            <div class="project-foot"><span>Kotlin · Wear OS</span><span class="project-open" aria-hidden="true">View<b>→</b></span></div>
+          </div>
+        </a>
+        <a class="project-card" data-group="mobile" href="projects/hiteshmusic/index.html">
+          <div class="project-art" aria-hidden="true" style="--tint:#E9D5FF"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#0f172a" d="M10 3h12v2h4v4h3v17h-4v3h-6V16h6v-6h-3V7H10v3H7v6h6v13H7v-3H3V9h3V5h4z"/><path fill="#a78bfa" d="M5 18h6v8H7v-2H5zm16 0h6v6h-2v2h-4z"/><path fill="#0f172a" d="M15 11h5v3h-3v7h-3v-3h1z"/></svg></div>
+          <div class="project-body">
+            <h3 class="project-title">HiteshMusic</h3>
+            <p class="project-desc">I added live audio visuals, custom fonts and on-device listening recaps to my SimpMusic fork.</p>
+            <div class="project-foot"><span>Android · Compose</span><span class="project-open" aria-hidden="true">View<b>→</b></span></div>
+          </div>
+        </a>
+        <a class="project-card" data-group="tools" href="projects/mycap/index.html">
+          <div class="project-art" aria-hidden="true" style="--tint:#ECFCCB"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        
+        <rect x="3" y="5" width="26" height="22" fill="#0F172A"/>
+        <rect x="5" y="7" width="22" height="4" fill="#38BDF8"/>
+        <rect x="6" y="8" width="2" height="2" fill="#0F172A"/>
+        <rect x="10" y="8" width="2" height="2" fill="#0F172A"/>
+        <rect x="5" y="12" width="22" height="13" fill="#1E293B"/>
+        <rect x="7" y="15" width="2" height="2" fill="#A3E635"/>
+        <rect x="9" y="17" width="2" height="2" fill="#A3E635"/>
+        <rect x="7" y="19" width="2" height="2" fill="#A3E635"/>
+        <rect x="13" y="19" width="5" height="2" fill="#FFFDF7"/>
+        <rect x="20" y="16" width="2" height="2" fill="#A3E635"/>
+        <rect x="22" y="18" width="2" height="2" fill="#A3E635"/>
+        <rect x="24" y="14" width="2" height="4" fill="#A3E635"/>
+      </svg></div>
+          <div class="project-body">
+            <h3 class="project-title">mycap</h3>
+            <p class="project-desc">A Python MCP server that shows how clients discover tools and check the inputs they accept.</p>
+            <div class="project-foot"><span>Python · FastMCP</span><span class="project-open" aria-hidden="true">View<b>→</b></span></div>
+          </div>
+        </a>
+        <a class="project-card" data-group="tools" href="projects/metrics-observability/index.html">
+          <div class="project-art" aria-hidden="true" style="--tint:#DBEAFE"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        
+        <rect x="4" y="5" width="24" height="18" fill="#0F172A"/>
+        <rect x="6" y="7" width="20" height="14" fill="#1E293B"/>
+        <rect x="8" y="15" width="3" height="4" fill="#38BDF8"/>
+        <rect x="13" y="12" width="3" height="7" fill="#A3E635"/>
+        <rect x="18" y="10" width="3" height="9" fill="#FACC15"/>
+        <rect x="23" y="13" width="2" height="6" fill="#FB923C"/>
+        <rect x="13" y="23" width="6" height="3" fill="#0F172A"/>
+        <rect x="10" y="26" width="12" height="2" fill="#0F172A"/>
+      </svg></div>
+          <div class="project-body">
+            <h3 class="project-title">Metrics &amp; observability</h3>
+            <p class="project-desc">I built dashboards and taught teammates to adapt queries and panels for product questions.</p>
+            <div class="project-foot"><span>Grafana · KQL</span><span class="project-open" aria-hidden="true">View<b>→</b></span></div>
+          </div>
+        </a>
+      </div>
+      <div class="project-pager" hidden>
+        <button id="project-prev">← Prev</button>
+        <span class="project-count"></span>
+        <button id="project-next">Next →</button>
+      </div>
+      <span id="project-results" role="status" style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden"></span>
     </div>
   </section>
+  <script>
+  (() => {
+    const section=document.querySelector('#projects');
+    const cards=[...section.querySelectorAll('.project-card')];
+    const filters=section.querySelector('.filters'),pager=section.querySelector('.project-pager');
+    const prev=section.querySelector('#project-prev'),next=section.querySelector('#project-next');
+    const size=4;
+    let group='all',page=0;
+    function render(){
+      const matches=cards.filter(card=>group==='all'||card.dataset.group===group);
+      const pages=Math.max(1,Math.ceil(matches.length/size));
+      page=Math.max(0,Math.min(page,pages-1));
+      const visible=matches.slice(page*size,(page+1)*size);
+      cards.forEach(card=>card.hidden=!visible.includes(card));
+      for(const button of filters.children)button.setAttribute('aria-pressed',button.dataset.filter===group);
+      pager.hidden=pages<=1;
+      prev.disabled=page===0;
+      next.disabled=page===pages-1;
+      pager.querySelector('span').textContent=(page+1)+' / '+pages;
+      section.querySelector('[role=status]').textContent=matches.length+' projects, page '+(page+1)+' of '+pages;
+    }
+    for(const button of filters.children)button.onclick=()=>{group=button.dataset.filter;page=0;render()};
+    function turn(step){
+      page+=step;render();
+      cards.find(card=>!card.hidden).focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    }
+    prev.onclick=()=>turn(-1);
+    next.onclick=()=>turn(1);
+    filters.hidden=false;render();
+  })();
+  </script>
 
   <section id="about" class="section">
     <div class="container about-grid">
@@ -747,53 +793,11 @@
         <rect x="224" y="124" width="4" height="4" fill="#FFFDF7"/>
         <rect x="262" y="128" width="4" height="4" fill="#F87171"/>
       </svg>`,
-      mycap: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-        <rect width="32" height="32" fill="#ECFCCB"/>
-        <rect x="3" y="5" width="26" height="22" fill="#0F172A"/>
-        <rect x="5" y="7" width="22" height="4" fill="#38BDF8"/>
-        <rect x="6" y="8" width="2" height="2" fill="#0F172A"/>
-        <rect x="10" y="8" width="2" height="2" fill="#0F172A"/>
-        <rect x="5" y="12" width="22" height="13" fill="#1E293B"/>
-        <rect x="7" y="15" width="2" height="2" fill="#A3E635"/>
-        <rect x="9" y="17" width="2" height="2" fill="#A3E635"/>
-        <rect x="7" y="19" width="2" height="2" fill="#A3E635"/>
-        <rect x="13" y="19" width="5" height="2" fill="#FFFDF7"/>
-        <rect x="20" y="16" width="2" height="2" fill="#A3E635"/>
-        <rect x="22" y="18" width="2" height="2" fill="#A3E635"/>
-        <rect x="24" y="14" width="2" height="4" fill="#A3E635"/>
-      </svg>`,
-      motion: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-        <rect width="32" height="32" fill="#FEF3C7"/>
-        <rect x="11" y="2" width="10" height="5" fill="#334155"/>
-        <rect x="11" y="25" width="10" height="5" fill="#334155"/>
-        <rect x="7" y="6" width="18" height="20" fill="#0F172A"/>
-        <rect x="25" y="13" width="2" height="6" fill="#0F172A"/>
-        <rect x="9" y="8" width="14" height="16" fill="#1E293B"/>
-        <rect x="10" y="15" width="3" height="2" fill="#38BDF8"/>
-        <rect x="13" y="11" width="2" height="6" fill="#A3E635"/>
-        <rect x="15" y="14" width="2" height="6" fill="#F87171"/>
-        <rect x="17" y="12" width="2" height="5" fill="#A3E635"/>
-        <rect x="19" y="15" width="3" height="2" fill="#38BDF8"/>
-      </svg>`,
-      obs: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-        <rect width="32" height="32" fill="#DBEAFE"/>
-        <rect x="4" y="5" width="24" height="18" fill="#0F172A"/>
-        <rect x="6" y="7" width="20" height="14" fill="#1E293B"/>
-        <rect x="8" y="15" width="3" height="4" fill="#38BDF8"/>
-        <rect x="13" y="12" width="3" height="7" fill="#A3E635"/>
-        <rect x="18" y="10" width="3" height="9" fill="#FACC15"/>
-        <rect x="23" y="13" width="2" height="6" fill="#FB923C"/>
-        <rect x="13" y="23" width="6" height="3" fill="#0F172A"/>
-        <rect x="10" y="26" width="12" height="2" fill="#0F172A"/>
-      </svg>`
     };
 
     const enc = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
     document.getElementById('heroPreviewImg').src = enc(SVGS.hero);
     document.getElementById('heroRidge').src = enc(SVGS.ridge);
-    document.getElementById('iconMycapImg').src = enc(SVGS.mycap);
-    document.getElementById('iconMotionImg').src = enc(SVGS.motion);
-    document.getElementById('iconObsImg').src = enc(SVGS.obs);
 
     // Safe smooth-scroll inside Google Apps Script iframe sandbox
     document.querySelectorAll('a[href^="#"]').forEach(link => {
